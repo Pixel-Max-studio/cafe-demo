@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Lumière</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+    .fade-in { opacity: 0; transform: translateY(24px); animation: fadeUp 0.8s ease forwards; }
+    .fade-in-d1 { animation-delay: 0.15s; }
+    .fade-in-d2 { animation-delay: 0.3s; }
+    .fade-in-d3 { animation-delay: 0.45s; }
+    .fade-in-d4 { animation-delay: 0.6s; }
+    .fade-in-d5 { animation-delay: 0.75s; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .menu-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .menu-card:hover { transform: translateY(-4px); }
+    .divider-dot::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin: 2rem auto;
+    }
+    .hero-pattern {
+      background-image: radial-gradient(circle at 20% 50%, rgba(0,0,0,0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0,0,0,0.02) 0%, transparent 40%);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background-color: #FAF7F2;"><!-- Navigation -->
+   <nav class="w-full px-6 md:px-12 py-5 flex items-center justify-between fade-in" style="background-color: #FAF7F2;">
+    <div class="flex items-center gap-2">
+     <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: #3C2A1A;">
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M17 8h1a4 4 0 1 1 0 8h-1" /><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" /><line x1="6" x2="6" y1="2" y2="4" /><line x1="10" x2="10" y1="2" y2="4" /><line x1="14" x2="14" y1="2" y2="4" />
+      </svg>
+     </div><span id="nav-name" class="font-display font-semibold text-lg" style="color: #3C2A1A;">Café Lumière</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8"><a href="#menu" class="text-sm tracking-wide hover:opacity-70 transition-opacity" style="color: #8B7355;">Menu</a> <a href="#about" class="text-sm tracking-wide hover:opacity-70 transition-opacity" style="color: #8B7355;">About</a> <a href="#visit" class="text-sm tracking-wide hover:opacity-70 transition-opacity" style="color: #8B7355;">Visit</a>
+    </div><button id="mobile-toggle" class="md:hidden" style="color: #3C2A1A;" aria-label="Toggle menu"> <i data-lucide="menu" style="width:22px;height:22px;"></i> </button>
+   </nav><!-- Mobile Menu -->
+   <div id="mobile-menu" class="hidden w-full px-6 pb-4 flex flex-col gap-3 md:hidden" style="background-color: #FAF7F2;"><a href="#menu" class="text-sm tracking-wide py-2 border-b" style="color: #8B7355; border-color: #E8E0D4;">Menu</a> <a href="#about" class="text-sm tracking-wide py-2 border-b" style="color: #8B7355; border-color: #E8E0D4;">About</a> <a href="#visit" class="text-sm tracking-wide py-2" style="color: #8B7355;">Visit</a>
+   </div><!-- Hero Section -->
+   <section class="hero-pattern w-full px-6 md:px-12 py-16 md:py-28 flex flex-col items-center text-center">
+    <p class="text-xs tracking-[0.3em] uppercase mb-4 fade-in" style="color: #8B7355;">Est. 2019</p>
+    <h1 id="hero-title" class="font-display font-bold text-5xl md:text-7xl lg:text-8xl leading-tight mb-6 fade-in fade-in-d1" style="color: #3C2A1A;">Café Lumière</h1>
+    <p id="hero-tagline" class="text-lg md:text-xl max-w-md leading-relaxed mb-10 fade-in fade-in-d2" style="color: #8B7355;">Where every cup tells a story, brewed with patience and heart.</p><a href="#menu" class="inline-flex items-center gap-2 px-8 py-3.5 text-sm tracking-wider uppercase rounded-full transition-all hover:opacity-90 fade-in fade-in-d3" style="background-color: #3C2A1A; color: #FAF7F2;"> Explore Menu <i data-lucide="arrow-down" style="width:14px;height:14px;"></i> </a>
+   </section><!-- Divider -->
+   <div class="w-full flex justify-center">
+    <div class="w-16 h-px" style="background-color: #D4C9B8;"></div>
+   </div><!-- Menu Section -->
+   <section id="menu" class="w-full px-6 md:px-12 py-16 md:py-24">
+    <div class="max-w-5xl mx-auto">
+     <p class="text-xs tracking-[0.3em] uppercase text-center mb-3 fade-in" style="color: #8B7355;">Our Selection</p>
+     <h2 class="font-display text-3xl md:text-4xl font-semibold text-center mb-14 fade-in fade-in-d1" style="color: #3C2A1A;">The Menu</h2><!-- Menu Tabs -->
+     <div class="flex justify-center gap-2 mb-12 fade-in fade-in-d2"><button class="menu-tab active-tab px-5 py-2 rounded-full text-sm transition-all" data-tab="coffee" style="background-color: #3C2A1A; color: #FAF7F2;">Coffee</button> <button class="menu-tab px-5 py-2 rounded-full text-sm transition-all" data-tab="pastries" style="background-color: #EDE7DD; color: #8B7355;">Pastries</button> <button class="menu-tab px-5 py-2 rounded-full text-sm transition-all" data-tab="specials" style="background-color: #EDE7DD; color: #8B7355;">Specials</button>
+     </div><!-- Menu Items -->
+     <div id="menu-items" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+   </section><!-- Divider -->
+   <div class="w-full flex justify-center">
+    <div class="w-16 h-px" style="background-color: #D4C9B8;"></div>
+   </div><!-- About Section -->
+   <section id="about" class="w-full px-6 md:px-12 py-16 md:py-24">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+     <div>
+      <p class="text-xs tracking-[0.3em] uppercase mb-3 fade-in" style="color: #8B7355;">Our Story</p>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold mb-6 fade-in fade-in-d1" style="color: #3C2A1A;">Crafted with Care</h2>
+      <p id="about-desc" class="leading-relaxed mb-6 fade-in fade-in-d2" style="color: #8B7355;">Nestled in the heart of the city, Café Lumière was born from a simple belief — that great coffee deserves a beautiful moment. We source single-origin beans, roast them gently, and pour each cup with intention.</p>
+      <div class="flex gap-8 fade-in fade-in-d3">
+       <div>
+        <p class="font-display text-3xl font-bold" style="color: #3C2A1A;">12+</p>
+        <p class="text-xs tracking-wider uppercase mt-1" style="color: #8B7355;">Origins</p>
+       </div>
+       <div>
+        <p class="font-display text-3xl font-bold" style="color: #3C2A1A;">5k</p>
+        <p class="text-xs tracking-wider uppercase mt-1" style="color: #8B7355;">Happy Guests</p>
+       </div>
+       <div>
+        <p class="font-display text-3xl font-bold" style="color: #3C2A1A;">6</p>
+        <p class="text-xs tracking-wider uppercase mt-1" style="color: #8B7355;">Years</p>
+       </div>
+      </div>
+     </div>
+     <div class="rounded-2xl overflow-hidden aspect-square flex items-center justify-center relative" style="background: linear-gradient(135deg, #E8DFD0, #D4C4AB);">
+      <svg class="opacity-20" width="120" height="120" viewbox="0 0 24 24" fill="none" stroke="#3C2A1A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1" /><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" /> <line x1="6" x2="6" y1="2" y2="4" /><line x1="10" x2="10" y1="2" y2="4" /><line x1="14" x2="14" y1="2" y2="4" />
+      </svg>
+      <p class="absolute bottom-6 text-sm italic font-display" style="color: #8B7355;">Since 2019</p>
+     </div>
+    </div>
+   </section><!-- Visit Section -->
+   <section id="visit" class="w-full px-6 md:px-12 py-16 md:py-24" style="background-color: #3C2A1A;">
+    <div class="max-w-4xl mx-auto text-center">
+     <p class="text-xs tracking-[0.3em] uppercase mb-3" style="color: #8B7355;">Find Us</p>
+     <h2 class="font-display text-3xl md:text-4xl font-semibold mb-12" style="color: #FAF7F2;">Come Visit</h2>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="flex flex-col items-center gap-3">
+       <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: rgba(250,247,242,0.1);"><i data-lucide="map-pin" style="width:20px;height:20px;color:#D4C9B8;"></i>
+       </div>
+       <p class="text-sm font-medium" style="color: #FAF7F2;">Address</p>
+       <p id="address-info" class="text-sm leading-relaxed" style="color: #8B7355;">42 Rue de la Paix<br>
+        Paris, France</p>
+      </div>
+      <div class="flex flex-col items-center gap-3">
+       <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: rgba(250,247,242,0.1);"><i data-lucide="clock" style="width:20px;height:20px;color:#D4C9B8;"></i>
+       </div>
+       <p class="text-sm font-medium" style="color: #FAF7F2;">Hours</p>
+       <p id="hours-info" class="text-sm leading-relaxed" style="color: #8B7355;">Mon – Fri: 7am – 7pm<br>
+        Weekends: 8am – 6pm</p>
+      </div>
+      <div class="flex flex-col items-center gap-3">
+       <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: rgba(250,247,242,0.1);"><i data-lucide="phone" style="width:20px;height:20px;color:#D4C9B8;"></i>
+       </div>
+       <p class="text-sm font-medium" style="color: #FAF7F2;">Contact</p>
+       <p class="text-sm leading-relaxed" style="color: #8B7355;">hello@cafelumiere.com<br>
+        +33 1 23 45 67 89</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="w-full px-6 md:px-12 py-8 flex flex-col md:flex-row items-center justify-between gap-4" style="background-color: #2E1F12;"><span id="footer-name" class="font-display text-sm" style="color: #8B7355;">© 2025 Café Lumière</span>
+    <div class="flex items-center gap-5"><a href="#" class="hover:opacity-70 transition-opacity" style="color: #8B7355;" aria-label="Instagram"> <i data-lucide="instagram" style="width:18px;height:18px;"></i> </a> <a href="#" class="hover:opacity-70 transition-opacity" style="color: #8B7355;" aria-label="Facebook"> <i data-lucide="facebook" style="width:18px;height:18px;"></i> </a> <a href="#" class="hover:opacity-70 transition-opacity" style="color: #8B7355;" aria-label="Twitter"> <i data-lucide="twitter" style="width:18px;height:18px;"></i> </a>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Menu data
+    const menuData = {
+      coffee: [
+        { name: 'Espresso', desc: 'Bold, rich, classic', price: '€3.50', emoji: '☕' },
+        { name: 'Cortado', desc: 'Espresso cut with warm milk', price: '€4.00', emoji: '🤎' },
+        { name: 'Pour Over', desc: 'Single origin, hand-brewed', price: '€5.00', emoji: '✨' },
+        { name: 'Café Latte', desc: 'Smooth espresso with steamed milk', price: '€4.50', emoji: '🥛' },
+      ],
+      pastries: [
+        { name: 'Croissant', desc: 'Buttery, flaky, golden', price: '€3.00', emoji: '🥐' },
+        { name: 'Pain au Chocolat', desc: 'Dark chocolate filled', price: '€3.50', emoji: '🍫' },
+        { name: 'Almond Tart', desc: 'Frangipane with toasted almonds', price: '€4.50', emoji: '🌰' },
+        { name: 'Lemon Cake', desc: 'Light citrus sponge, glazed', price: '€4.00', emoji: '🍋' },
+      ],
+      specials: [
+        { name: 'Lavender Latte', desc: 'Floral notes with oat milk', price: '€5.50', emoji: '💜' },
+        { name: 'Affogato', desc: 'Vanilla gelato drowned in espresso', price: '€6.00', emoji: '🍨' },
+        { name: 'Cold Brew Tonic', desc: 'Sparkling tonic with cold brew', price: '€5.00', emoji: '🧊' },
+        { name: 'Matcha Croissant', desc: 'Seasonal pastry with matcha cream', price: '€5.00', emoji: '🍵' },
+      ]
+    };
+
+    let activeTab = 'coffee';
+
+    function renderMenu(tab) {
+      const container = document.getElementById('menu-items');
+      container.innerHTML = '';
+      const items = menuData[tab] || [];
+      items.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'menu-card rounded-xl p-5 flex items-start gap-4';
+        card.style.backgroundColor = '#FFFFFF';
+        card.style.animationDelay = `${i * 0.1}s`;
+        card.classList.add('fade-in');
+        card.innerHTML = `
+          <span class="text-2xl mt-1">${item.emoji}</span>
+          <div class="flex-1">
+            <div class="flex items-baseline justify-between mb-1">
+              <h3 class="font-display font-semibold" style="color: #3C2A1A;">${item.name}</h3>
+              <span class="text-sm font-medium ml-4" style="color: #3C2A1A;">${item.price}</span>
+            </div>
+            <p class="text-sm" style="color: #8B7355;">${item.desc}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Tab switching
+    document.querySelectorAll('.menu-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.menu-tab').forEach(b => {
+          if (b.dataset.tab === activeTab) {
+            b.style.backgroundColor = '#3C2A1A';
+            b.style.color = '#FAF7F2';
+          } else {
+            b.style.backgroundColor = '#EDE7DD';
+            b.style.color = '#8B7355';
+          }
+        });
+        renderMenu(activeTab);
+      });
+    });
+
+    // Mobile menu toggle
+    document.getElementById('mobile-toggle').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    // Init menu
+    renderMenu('coffee');
+
+    // Element SDK
+    const defaultConfig = {
+      cafe_name: 'Café Lumière',
+      hero_tagline: 'Where every cup tells a story, brewed with patience and heart.',
+      about_text: 'Nestled in the heart of the city, Café Lumière was born from a simple belief — that great coffee deserves a beautiful moment. We source single-origin beans, roast them gently, and pour each cup with intention.',
+      address_text: '42 Rue de la Paix, Paris, France',
+      hours_text: 'Mon – Fri: 7am – 7pm | Weekends: 8am – 6pm',
+      background_color: '#FAF7F2',
+      surface_color: '#FFFFFF',
+      text_color: '#3C2A1A',
+      primary_action_color: '#3C2A1A',
+      secondary_text_color: '#8B7355',
+      font_family: 'Playfair Display',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+
+      // Text content
+      document.getElementById('nav-name').textContent = c.cafe_name;
+      document.getElementById('hero-title').textContent = c.cafe_name;
+      document.getElementById('hero-tagline').textContent = c.hero_tagline;
+      document.getElementById('about-desc').textContent = c.about_text;
+      document.getElementById('footer-name').textContent = `© 2025 ${c.cafe_name}`;
+      document.getElementById('address-info').innerHTML = c.address_text.replace(', ', '<br>');
+      document.getElementById('hours-info').innerHTML = c.hours_text.replace(' | ', '<br>');
+
+      // Colors
+      const bg = c.background_color;
+      const surface = c.surface_color;
+      const text = c.text_color;
+      const primary = c.primary_action_color;
+      const secondary = c.secondary_text_color;
+
+      document.getElementById('app-wrapper').style.backgroundColor = bg;
+      document.querySelector('nav').style.backgroundColor = bg;
+      document.getElementById('mobile-menu').style.backgroundColor = bg;
+
+      document.querySelectorAll('.menu-card').forEach(card => {
+        card.style.backgroundColor = surface;
+      });
+
+      // Text colors
+      document.getElementById('nav-name').style.color = text;
+      document.getElementById('hero-title').style.color = text;
+      document.getElementById('hero-tagline').style.color = secondary;
+      document.getElementById('about-desc').style.color = secondary;
+
+      document.querySelectorAll('.menu-card h3').forEach(el => el.style.color = text);
+      document.querySelectorAll('.menu-card span.text-sm').forEach(el => el.style.color = text);
+      document.querySelectorAll('.menu-card p').forEach(el => el.style.color = secondary);
+
+      // Primary action button
+      const ctaBtn = document.querySelector('a[href="#menu"].inline-flex');
+      if (ctaBtn) {
+        ctaBtn.style.backgroundColor = primary;
+        ctaBtn.style.color = bg;
+      }
+
+      // Active tab
+      document.querySelectorAll('.menu-tab').forEach(b => {
+        if (b.dataset.tab === activeTab) {
+          b.style.backgroundColor = primary;
+          b.style.color = bg;
+        }
+      });
+
+      // Nav icon
+      const navIcon = document.querySelector('nav .w-8');
+      if (navIcon) navIcon.style.backgroundColor = primary;
+
+      // Visit section
+      const visitSection = document.getElementById('visit');
+      if (visitSection) visitSection.style.backgroundColor = text;
+
+      // Fonts
+      const displayFont = `${c.font_family}, Georgia, serif`;
+      const baseSize = c.font_size;
+
+      document.querySelectorAll('.font-display').forEach(el => {
+        el.style.fontFamily = displayFont;
+      });
+      document.getElementById('hero-title').style.fontSize = `${baseSize * 3.5}px`;
+      document.getElementById('hero-tagline').style.fontSize = `${baseSize * 1.2}px`;
+      document.getElementById('about-desc').style.fontSize = `${baseSize}px`;
+
+      document.querySelectorAll('h2.font-display').forEach(el => {
+        el.style.fontFamily = displayFont;
+        el.style.fontSize = `${baseSize * 2}px`;
+      });
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        applyConfig(config);
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); }
+          },
+          {
+            get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+            set: (v) => { config.secondary_text_color = v; window.elementSdk.setConfig({ secondary_text_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['cafe_name', config.cafe_name || defaultConfig.cafe_name],
+        ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+        ['about_text', config.about_text || defaultConfig.about_text],
+        ['address_text', config.address_text || defaultConfig.address_text],
+        ['hours_text', config.hours_text || defaultConfig.hours_text]
+      ])
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9de30102406b9a72',t:'MTc3MzgyMzk3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
